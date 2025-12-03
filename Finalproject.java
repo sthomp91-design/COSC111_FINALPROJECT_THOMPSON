@@ -1,24 +1,17 @@
 import java.util.Scanner;
 public class Finalproject {
 
-class UserInfo {
-    String name;   
-    String password;       
-    String[] loginInfo = { name, password };
-    String birthday;
-    String status;
-    Double bankfunds;
-}
+
 public static void printMainMenu(){
         System.out.println("Welcome to the final project");
         System.out.println("1) Login ");
         System.out.println("2) Change User Info");
         System.out.println("3) Bank Acount");
         System.out.println("4) Shopping");
-        System.out.println("5) To be determined");
+        System.out.println("5) Pokemon Starter Chooser");
         System.out.println("6) Logout");
     }
-public static void printbankMenu(){
+public static void printBankMenu(){
         System.out.println("Welcome to COSC ATM");
         System.out.println("1) Deposit");
         System.out.println("2) Withdraw");
@@ -49,7 +42,14 @@ public static String formatCents(double cents){
         formatted +=  amount;
         return formatted;
     }
-
+public static void printUserInfo(){
+        System.out.println("User Info, enter number to change");
+        System.out.println("1) Username");
+        System.out.println("2) Password");
+        System.out.println("3) Birthday");
+        System.out.println("4) Status");
+        System.out.println("5) Back to Main Menu");
+    }
 public static double deposit(double balanceCents, double amountCents){
         double updatedBalance = balanceCents;
         // Ensure that it is a positive value
@@ -67,32 +67,90 @@ public static double deposit(double balanceCents, double amountCents){
     }
 
 public static void main(String[] args){
-System.out.println("Welcome to the final project");
-
-
+Scanner kb = new Scanner(System.in);
+printMainMenu();
+int choice = kb.nextInt();
+int nestMenu;
+Boolean login;
  do { 
-           printMenu(); 
-           choice = readMenuChoice(kb);
            if (choice == 1){
-            //login with username and password
+           System.out.println("Enter Username");
+           String inputname = kb.next();
+           System.out.println("Enter Password");
+           String inputpassword = kb.next();
+           if (  inputname  == inputpassword) {
+           login = true;
+           System.out.println("Succesfully logged in!");
+           printMainMenu();
+           choice = kb.nextInt();  
+
+           }
+           else 
+           login = false;
+           System.out.println("Login Failed");
+           printMainMenu();
+           choice = kb.nextInt();  
+
            }
            if (choice == 2){
             // set username and other userinfo 
+            printUserInfo();
+            System.out.println("Enter Number?");
+            nestMenu= kb.nextInt();
            }    
            if (choice == 3){
-            //banking function (locked behind password and username)
-           
+           if(login = true){
+            printBankMenu();
+            System.out.println("Enter Number?");
+            nestMenu= kb.nextInt();
+
+
+
+            printMainMenu();
+            choice = kb.nextInt();  
+           }
+           else{
+            System.out.println("Not Logged in");
+            printMainMenu();
+            choice = kb.nextInt();  
+           }
+
         }
            if (choice == 4){
+            if(login = true){
+            printBankMenu();
+            System.out.println("Enter Number?");
+            nestMenu= kb.nextInt();
+
+           }
+           else{
+            System.out.println("Not Logged in");
+            printMainMenu();
+            choice = kb.nextInt();  
+           }
+
             //online shopping function (locked behind password and username) draws from bank acount
            }
            if (choice == 5){
+            if(login = true){
+            
+
+           }
+           else{
+            System.out.println("Not Logged in");
+            printMainMenu();
+            choice = kb.nextInt();  
+           }
+            
+            
             // to be determined feature
            }        
-         while (choice != 6);
-        //log out and exit program
+    
+        
+        
 
-    }
-
+    }while (choice != 6);
+    System.out.println("Succesfully logged out");
+    
 }
 }
