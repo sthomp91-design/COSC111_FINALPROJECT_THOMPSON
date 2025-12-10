@@ -1,0 +1,11 @@
+Title: COSC 111 Final Project: Web Login Simulator
+Author: Stephen Thompson
+
+Description of project:
+The program simluates a website which you can sign in to with a username and password
+you will first need to set the username and password in the settings, and then you can login
+after logging in you can use the bank function similar to the atm lab, shop function which references the bank, and the pokemon chooser which gives you random art of a pokemon
+
+How to run project: The program will prompt you to enter numbers to navigate the menus and enter in things such as passwords and usernames
+
+
